@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBA III Semester | Class Test</title>
+<style>
+:root{--navy:#10243a;--blue:#175c9e;--gold:#e5ad45;--ink:#1d2937;--muted:#637386;--bg:#f3f6fa;--line:#dce4ed;--green:#16834a;--red:#bd3434}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.5}
+.hero{background:linear-gradient(120deg,#0c2035,#174d7b);color:#fff;padding:30px 18px;text-align:center;border-bottom:5px solid var(--gold)}
+.hero .tag{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:4px 13px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#dcecff}
+h1{font-size:clamp(23px,4vw,34px);margin:12px 0 5px;line-height:1.2}.hero p{margin:0;color:#d6e5f4;font-size:15px}
+.wrap{max-width:1000px;margin:24px auto;padding:0 15px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 5px 18px #183b5b0b}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{font-weight:700;font-size:13px;color:#42546a;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid #cbd6e2;border-radius:8px;font-size:15px}
+.info{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pill{background:#eef4fa;color:#214d75;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:700}
+.instructions{font-size:14px;color:#4d5e70;margin:0;padding-left:20px}
+.toolbar{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;box-shadow:0 4px 15px #10243a12}
+.timer{font-weight:800;color:#a42c2c;font-variant-numeric:tabular-nums;font-size:20px}.progress{font-size:13px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.section-title h2{font-size:19px;color:var(--navy);margin:0}.section-title span{font-size:12px;color:var(--muted);font-weight:700}
+.q{padding:15px 0;border-bottom:1px solid #edf1f5}.q:last-child{border-bottom:0}.qtext{font-weight:700;margin-bottom:9px}.qnum{color:var(--blue);margin-right:6px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid #e0e7ef;border-radius:8px;cursor:pointer;font-size:14px;transition:.15s}
+.opt:hover{background:#f5f9fd;border-color:#9db9d4}.opt input{margin-top:4px;accent-color:var(--blue)}
+.q.correct{background:#f0fbf4;border-radius:9px;padding:15px;margin:8px 0;border:1px solid #a8dfbd}
+.q.incorrect{background:#fff5f5;border-radius:9px;padding:15px;margin:8px 0;border:1px solid #efbaba}
+.feedback{font-size:13px;font-weight:700;margin-top:8px}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}
+button{border:0;border-radius:9px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.primary{background:var(--blue);color:white}.primary:hover{background:#104a80}.secondary{background:#e9eff5;color:#29445f}
+#submitArea{text-align:center;padding:18px}#result{display:block}.score{font-size:36px;font-weight:800;color:var(--green);margin:5px 0}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.result-box{background:#f2f6fa;border-radius:10px;padding:12px;text-align:center}.result-box b{display:block;font-size:20px;color:var(--navy)}
+.notice{background:#fff8e8;border:1px solid #f1d79e;color:#76531b;padding:12px;border-radius:9px;font-size:13px;margin-top:14px}
+.hidden{display:none!important}
+footer{text-align:center;color:#718094;font-size:12px;padding:20px}
+@media(max-width:650px){.details,.options,.result-grid{grid-template-columns:1fr}.toolbar{align-items:flex-start}.timer{font-size:18px}}
+@media print{.toolbar,#submitArea,button{display:none!important}.hero{background:#fff;color:#000}.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="tag">Departmental Assessment</div>
+  <h1>MBA III Semester</h1>
+  <p><strong>Investment Analysis and Portfolio Management</strong></p>
+  <h2 style="font-size:20px;margin:8px 0 0">Class Test</h2>
+</header>
+<main class="wrap">
+  <section class="panel" id="studentPanel">
+    <div class="section-title"><h2>Student Information</h2><span>COMPLETE BEFORE STARTING</span></div>
+    <div class="details">
+      <div><label for="studentName">Student Name</label><input id="studentName" type="text" placeholder="Enter your full name" autocomplete="name"></div>
+      <div><label for="rollNo">Roll Number</label><input id="rollNo" type="text" placeholder="Enter your roll number"></div>
+    </div>
+    <div class="info"><span class="pill">Maximum Marks: 30</span><span class="pill">Duration: 60 Minutes</span><span class="pill">Total Questions: 60</span><span class="pill">One attempt per browser</span></div>
+  </section>
+  <section class="panel">
+    <div class="section-title"><h2>Instructions</h2></div>
+    <ol class="instructions">
+      <li>The test contains 40 multiple-choice questions and 20 True/False questions.</li>
+      <li>Each question carries 0.5 mark. Maximum score is 30 marks.</li>
+      <li>Select one answer for every question. There is no negative marking.</li>
+      <li>The timer starts when you click <b>Start Test</b>. The test submits automatically when time ends.</li>
+      <li>After submission, your score and the correct answers will be displayed.</li>
+      <li>Only one attempt per roll number is allowed on the same browser/device. Do not clear browser data or change devices.</li>
+    </ol>
+    <div class="notice"><b>Teacher's note:</b> This standalone HTML stores attempt records only in the browser's local storage. It does not send student names, answers, or marks to the teacher. For centrally enforced one-attempt-per-student access and collection of all 40 results, host the test on an LMS or connect it to a server/database.</div>
+  </section>
+  <div class="toolbar hidden" id="toolbar"><div><div style="font-size:12px;color:#637386">TIME REMAINING</div><div class="timer" id="timer">60:00</div></div><div class="progress" id="progress">0 of 60 answered</div></div>
+  <section id="testArea" class="hidden">
+    <section class="panel"><div class="section-title"><h2>Section A: Multiple Choice Questions</h2><span>40 × 0.5 = 20 MARKS</span></div><div id="mcqList"></div></section>
+    <section class="panel"><div class="section-title"><h2>Section B: True / False</h2><span>20 × 0.5 = 10 MARKS</span></div><div id="tfList"></div></section>
+    <div id="submitArea"><p style="color:#536579">Review your answers before submitting. Once submitted, answers cannot be changed.</p><button class="primary" id="submitBtn" type="button">Submit Test</button></div>
+  </section>
+  <section class="panel hidden" id="result">
+    <div class="section-title"><h2>Test Result</h2><span>SUBMISSION CONFIRMED</span></div>
+    <div style="text-align:center"><div style="font-weight:700;color:#52667b" id="resultName"></div><div class="score" id="scoreText">0 / 30</div><div id="resultMessage"></div></div>
+    <div class="result-grid"><div class="result-box"><b id="correctCount">0</b><span>Correct</span></div><div class="result-box"><b id="wrongCount">0</b><span>Incorrect</span></div><div class="result-box"><b id="unansweredCount">0</b><span>Unanswered</span></div></div>
+    <div class="notice">Correct answers are highlighted in green. Incorrect or unanswered questions show the correct answer below the question.</div>
+    <p style="text-align:center;margin-bottom:0"><button class="secondary" onclick="window.print()">Print Result</button></p>
+  </section>
+</main>
+<footer>Investment Analysis and Portfolio Management · MBA III Semester</footer>
+<script>
+const mcqs = [
+["The primary objective of investment is to:",["Avoid all financial risk","Earn return while managing risk","Spend surplus income immediately","Guarantee a fixed profit in every situation"],1],
+["Which of the following is generally considered a financial investment?",["Purchase of machinery for personal use","Purchase of equity shares","Construction of a personal house for residence","Buying household furniture"],1],
+["The first step in a systematic investment decision process is generally to:",["Review portfolio performance","Identify investment objectives","Sell existing securities","Calculate beta"],1],
+["An investor's investment horizon refers to:",["The investor's age only","The period for which money can remain invested","The daily movement of share prices","The number of securities held"],1],
+["Which category of investment represents ownership in a company?",["Equity shares","Debentures","Government bonds","Fixed deposits"],0],
+["Security analysis is mainly concerned with:",["Evaluating securities for investment decisions","Preparing employee attendance","Recording household expenses","Setting product prices"],0],
+["Investment avenues are:",["Only sources of borrowing","Different options in which funds may be invested","Only speculative activities","Methods of avoiding taxation"],1],
+["Speculation generally involves:",["Taking calculated positions to benefit from expected price changes","Guaranteed returns without risk","Only investing in savings accounts","Avoiding all market information"],0],
+["Gambling is generally distinguished from investment because gambling:",["Always creates ownership","Is based largely on chance without fundamental investment analysis","Always has a long investment horizon","Is regulated in the same way as every investment"],1],
+["A capital market primarily deals in:",["Short-term funds only","Medium- and long-term funds and securities","Foreign exchange only","Consumer goods"],1],
+["Which is an important function of the capital market?",["Mobilisation of savings for investment","Fixing retail prices","Issuing currency notes","Collecting income tax"],0],
+["A limitation of the capital market is:",["It provides no investment opportunities","Prices may fluctuate and investors may incur losses","It eliminates all business risk","It guarantees liquidity in every security"],1],
+["BOLT in the Indian securities market refers to:",["BSE On-Line Trading system","Bank Online Lending Transfer","Bond Option Listing Terminal","Basic Order Ledger Technology"],0],
+["SEBI is primarily responsible for:",["Regulating and developing the securities market and protecting investors","Printing currency notes","Preparing the Union Budget","Managing commercial banks' daily deposits"],0],
+["An Initial Public Offering (IPO) is:",["A company's first public issue of shares","A company's annual dividend","A private loan from a bank","A stock exchange holiday"],0],
+["Book building is a process used to:",["Discover the price of an issue through investor bids","Calculate a company's depreciation","Prepare a bank reconciliation statement","Determine the face value of currency"],0],
+["Qualified Institutional Placement (QIP) is a method of raising capital from:",["Qualified institutional buyers","Only the company's employees","Only retail customers","Foreign governments only"],0],
+["Fundamental analysis evaluates a security mainly by examining:",["Economic, industry and company factors","Only past price charts","Only trading volume","Random price movements"],0],
+["Which of the following is a macroeconomic factor in fundamental analysis?",["Inflation rate","A company's office layout","A manager's attendance","A firm's logo"],0],
+["Industry analysis examines:",["The competitive and operating conditions of an industry","Only one investor's personal income","The daily weather forecast","A company's share certificate design"],0],
+["Company analysis may include examination of:",["Financial statements and management quality","Only the stock exchange building","Only the investor's age","Only currency printing"],0],
+["Technical analysis primarily studies:",["Price and volume patterns","Only a company's audited balance sheet","Only national income","Only dividend tax rates"],0],
+["A chart used in technical analysis to show price movements is:",["Candlestick chart","Trial balance","Cash book","Organisation chart"],0],
+["The Efficient Market Hypothesis (EMH) broadly suggests that:",["Security prices reflect available information","Share prices never change","All investors earn identical returns","Fundamental analysis always guarantees excess returns"],0],
+["Economic analysis is useful because:",["Broad economic conditions can influence security returns","It replaces all company analysis","It guarantees a profit","It is unrelated to capital markets"],0],
+["Portfolio analysis is the study of:",["A combination of securities and their risk-return characteristics","Only one company's production process","Only the accounting entries of a firm","Only the investor's salary"],0],
+["Diversification is mainly used to:",["Reduce unsystematic risk by spreading investments","Eliminate every type of risk","Guarantee the highest return","Increase only company-specific risk"],0],
+["The expected return of a portfolio depends on:",["The weighted expected returns of its securities","Only the highest-priced share","Only the number of investors in the market","The face value of one security"],0],
+["Beta measures a security's:",["Sensitivity to market movements","Total accounting profit","Dividend payout ratio","Face value"],0],
+["A beta greater than 1 generally indicates that a security:",["Is more sensitive to market movements than the market","Has no market risk","Must provide a negative return","Has a fixed return"],0],
+["Markowitz portfolio theory emphasises:",["Risk and return, including the relationship between security returns","Only accounting profit","Only market timing","Only fixed interest rates"],0],
+["In portfolio selection, an efficient portfolio is one that:",["Offers the highest expected return for a given level of risk, or lowest risk for a given return","Has the largest number of securities in every case","Always contains only one security","Guarantees a positive return"],0],
+["The Sharpe model uses which measure of risk?",["Standard deviation of portfolio returns","Only beta","Only dividend yield","Only book value"],0],
+["The Capital Asset Pricing Model (CAPM) relates expected return to:",["Risk-free rate, beta and market risk premium","Only the company's sales","Only inflation and taxation","Only the face value of shares"],0],
+["In CAPM, the risk-free rate represents:",["Return on an investment considered free of default risk","The return on the riskiest share","The market's dividend payout","The company's accounting profit"],0],
+["Arbitrage Pricing Theory (APT) explains expected returns through:",["Exposure to multiple systematic risk factors","Only one company's dividend","Only past trading volume","Only the number of portfolio securities"],0],
+["Portfolio revision means:",["Changing portfolio holdings to meet investment objectives","Preparing the first balance sheet","Issuing new currency","Calculating only the purchase price"],0],
+["Constant Rupee Value Plan involves:",["Investing a fixed amount of money at regular intervals","Keeping the number of shares constant at all times","Investing only when prices rise","Selling the entire portfolio every month"],0],
+["Constant Ratio Plan generally maintains:",["A predetermined proportion between portfolio components","A fixed rupee amount in every security","The same market price for all shares","A guaranteed rate of return"],0],
+["The Treynor measure evaluates portfolio performance using:",["Excess return per unit of beta","Excess return per unit of standard deviation","Only total portfolio value","Only dividend per share"],0]
+];
+const tfs = [
+["Investment involves committing funds with the expectation of future benefits.",true],
+["A higher expected return is always available without taking any additional risk.",false],
+["Equity shares represent ownership in a company.",true],
+["Speculation and gambling are exactly the same as long-term investment.",false],
+["Capital markets help channel savings towards long-term investment.",true],
+["SEBI plays a role in investor protection and securities-market regulation.",true],
+["An IPO is an offer of shares to the public by a company entering the public market.",true],
+["Book building helps discover the issue price through bids.",true],
+["Fundamental analysis studies only historical share-price charts.",false],
+["Technical analysis uses price and volume information.",true],
+["Industry analysis is one part of fundamental analysis.",true],
+["The Efficient Market Hypothesis states that available information is reflected in security prices.",true],
+["Diversification can reduce unsystematic risk.",true],
+["Beta measures a security's sensitivity to market movements.",true],
+["A security with beta equal to 1 is generally as sensitive to market movements as the market portfolio.",true],
+["Markowitz theory considers the relationship between risk and return.",true],
+["CAPM uses beta to represent systematic risk.",true],
+["APT considers more than one systematic risk factor.",true],
+["Portfolio revision means that portfolio holdings are never changed.",false],
+["The Sharpe ratio uses standard deviation as its measure of risk.",true]
+];
+const $=id=>document.getElementById(id);
+let seconds=3600, timerHandle=null, submitted=false;
+function makeQuestion(item,index,type){
+ const [question,opts,answer]=item;
+ const wrap=document.createElement('div');wrap.className='q';wrap.dataset.type=type;wrap.dataset.index=index;
+ const p=document.createElement('div');p.className='qtext';p.innerHTML=`<span class="qnum">${index+1}.</span>${question}`;wrap.appendChild(p);
+ const choices=document.createElement('div');choices.className='options';
+ opts.forEach((o,i)=>{const lab=document.createElement('label');lab.className='opt';lab.innerHTML=`<input type="radio" name="${type}${index}" value="${i}"><span>${String.fromCharCode(65+i)}. ${o}</span>`;choices.appendChild(lab)});
+ wrap.appendChild(choices);return wrap;
+}
+function makeTF(item,index){
+ const [question,answer]=item;const wrap=document.createElement('div');wrap.className='q';wrap.dataset.type='tf';wrap.dataset.index=index;
+ const p=document.createElement('div');p.className='qtext';p.innerHTML=`<span class="qnum">${index+1}.</span>${question}`;wrap.appendChild(p);
+ const choices=document.createElement('div');choices.className='options';
+ [['True','true'],['False','false']].forEach(([label,value])=>{const lab=document.createElement('label');lab.className='opt';lab.innerHTML=`<input type="radio" name="tf${index}" value="${value}"><span>${label}</span>`;choices.appendChild(lab)});
+ wrap.appendChild(choices);return wrap;
+}
+mcqs.forEach((q,i)=>$('mcqList').appendChild(makeQuestion(q,i,'mcq')));
+tfs.forEach((q,i)=>$('tfList').appendChild(makeTF(q,i)));
+function updateProgress(){const n=document.querySelectorAll('#testArea input:checked').length;$('progress').textContent=`${n} of 60 answered`;}
+document.addEventListener('change',e=>{if(e.target.matches('#testArea input'))updateProgress()});
+function startTest(){
+ const name=$('studentName').value.trim(),roll=$('rollNo').value.trim();
+ if(!name||!roll){alert('Please enter your name and roll number before starting.');return;}
+ const key='investmentClassTestAttempt_'+roll.toLowerCase().replace(/\s+/g,'');
+ if(localStorage.getItem(key)){alert('An attempt has already been recorded for this roll number on this browser. Please contact your teacher if you believe this is an error.');return;}
+ $('studentName').disabled=true;$('rollNo').disabled=true;
+ document.querySelector('#studentPanel .section-title span').textContent='TEST IN PROGRESS';
+ $('testArea').classList.remove('hidden');$('toolbar').classList.remove('hidden');
+ document.querySelector('#studentPanel').scrollIntoView({behavior:'smooth'});
+ timerHandle=setInterval(()=>{seconds--;const m=String(Math.floor(seconds/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');$('timer').textContent=`${m}:${s}`;if(seconds<=300)$('timer').style.color='#bd3434';if(seconds<=0)submitTest(true)},1000);
+}
+function submitTest(auto=false){
+ if(submitted)return;
+ if(!auto&&!confirm('Are you sure you want to submit your test? You cannot change answers after submission.'))return;
+ submitted=true;clearInterval(timerHandle);
+ let score=0,correct=0,wrong=0,unanswered=0;
+ const all=[...document.querySelectorAll('#mcqList .q'),...document.querySelectorAll('#tfList .q')];
+ all.forEach((el)=>{
+  const type=el.dataset.type,idx=Number(el.dataset.index),item=type==='mcq'?mcqs[idx]:tfs[idx];
+  const chosen=el.querySelector('input:checked');let isCorrect=false,correctText='';
+  if(type==='mcq'){isCorrect=!!chosen&&Number(chosen.value)===item[2];correctText=`${String.fromCharCode(65+item[2])}. ${item[1][item[2]]}`;}
+  else{isCorrect=!!chosen&&(chosen.value==='true')===item[1];correctText=item[1]?'True':'False';}
+  if(isCorrect){score+=0.5;correct++;el.classList.add('correct')}else{if(chosen)wrong++;else unanswered++;el.classList.add('incorrect')}
+  el.querySelectorAll('input').forEach(inp=>inp.disabled=true);
+  const fb=document.createElement('div');fb.className='feedback '+(isCorrect?'good':'bad');
+  fb.textContent=isCorrect?'✓ Correct answer':`Correct answer: ${correctText}`;el.appendChild(fb);
+ });
+ const roll=$('rollNo').value.trim(),name=$('studentName').value.trim();
+ const key='investmentClassTestAttempt_'+roll.toLowerCase().replace(/\s+/g,'');
+ const record={name,roll,score,correct,wrong,unanswered,submittedAt:new Date().toISOString()};
+ try{localStorage.setItem(key,JSON.stringify(record))}catch(e){}
+ $('resultName').textContent=`${name} · Roll No. ${roll}${auto?' · Automatically submitted (time ended)':''}`;
+ $('scoreText').textContent=`${score.toFixed(1)} / 30`;
+ $('resultMessage').textContent=score>=24?'Excellent performance.':score>=18?'Good effort.':score>=12?'Keep practising and revise the topics.':'Please review the concepts and practise again.';
+ $('correctCount').textContent=correct;$('wrongCount').textContent=wrong;$('unansweredCount').textContent=unanswered;
+ $('result').classList.remove('hidden');$('submitArea').classList.add('hidden');$('toolbar').classList.add('hidden');
+ $('result').scrollIntoView({behavior:'smooth'});
+}
+const start=document.createElement('div');start.id='startArea';start.style.cssText='text-align:center;margin:18px 0';
+start.innerHTML='<button class="primary" id="startBtn" type="button">Start Test</button>';
+$('studentPanel').appendChild(start);
+$('startBtn').addEventListener('click',startTest);
+$('submitBtn').addEventListener('click',()=>submitTest(false));
+</script>
+</body></html>
